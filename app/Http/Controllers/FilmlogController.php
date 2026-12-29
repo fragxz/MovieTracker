@@ -41,6 +41,8 @@ class FilmlogController extends Controller
 
     public function delete(Filmlog $filmlog)
     {
+        abort_unless((int) $filmlog->user_id === (int) Auth::id(), 403);
+
         $title = $filmlog->film->title;
         $filmlog->delete();
         return redirect('')->with('success_delete', $title);
