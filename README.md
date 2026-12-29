@@ -1,8 +1,10 @@
 ## Filmlog: Your Movie Tracker Application
 
-Welcome to Filmlog, a comprehensive movie tracker built on Laravel 9. This README provides a structured step-by-step guide to help you set up and enjoy the application.
+Welcome to Filmlog, a comprehensive movie tracker built on Laravel 13. This README provides a structured step-by-step guide to help you set up and enjoy the application.
 
 ### 1. Initial Setup:
+
+**Requirements:** PHP 8.3 or newer, Composer, and Node.js 22.12 or newer.
 
 **Download & Extract:** Download the archive and extract all its contents into the directory of your website where you wish to host Filmlog.
 Navigate to Directory: Open your terminal and navigate to the directory where you've extracted the contents.
@@ -14,7 +16,8 @@ Navigate to Directory: Open your terminal and navigate to the directory where yo
 
 **Node Packages:**
 - Execute ```npm install``` to install all Node packages.
-- Follow it up with ```npm run dev``` to build them.
+- Follow it up with ```npm run build``` to build the assets into ```public/build```. This step is required, the built files are not part of the repository.
+- While developing, use ```npm run dev``` instead to start the Vite dev server.
 
 ### 3. Environment Configuration:
 1. **Environment File:** Create a copy of the ```.env.example``` file and rename it to ```.env```.
