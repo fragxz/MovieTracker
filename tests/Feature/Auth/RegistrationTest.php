@@ -28,5 +28,6 @@ class RegistrationTest extends TestCase
 
         $this->assertAuthenticated();
         $response->assertRedirect(RouteServiceProvider::HOME);
+        $this->get(RouteServiceProvider::HOME)->assertOk();
     }
 }
