@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 use App\Models\User;
 
@@ -23,6 +24,19 @@ class FilmControllerTest extends TestCase
 
     public function test_search_method_returns_search_results()
     {
+        Http::fake([
+            '*' => Http::response([
+                'Response' => 'True',
+                'Search' => [[
+                    'Title' => 'Inception',
+                    'Year' => '2010',
+                    'imdbID' => 'tt1375666',
+                    'Type' => 'movie',
+                    'Poster' => 'N/A',
+                ]],
+            ]),
+        ]);
+
         $user = User::factory()->create();
         $this->actingAs($user);
 
@@ -30,6 +44,7 @@ class FilmControllerTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertViewIs('search');
+        $response->assertSee('Inception');
     }
 
     public function test_create_method_creates_new_film_and_redirects()

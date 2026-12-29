@@ -8,6 +8,9 @@ use App\Models\Film;
 
 class FilmController extends Controller
 {
+    protected $api_url;
+    protected $api_key;
+
     public function __construct()
     {
         $this->middleware('auth');
